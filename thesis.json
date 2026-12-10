@@ -1,0 +1,52 @@
+{
+  "title": "BACHELOR'S THESIS",
+  "thesisTitle": "Title of the Thesis",
+  "subtitle": "A senior thesis in Philosophy, Politics, and Economics",
+  "byline": "Hasan Cem Öztürk · Pitzer College · 2026",
+  "abstract": "PLACEHOLDER: the abstract goes here. Paragraphs are separated by a blank line, and *italic* and **bold** work.",
+  "sections": [
+    {
+      "title": "I. Introduction",
+      "blocks": [
+        { "text": "PLACEHOLDER: ordinary paragraphs of the thesis go in a \"text\" block.\n\nA blank line starts a new paragraph." }
+      ]
+    },
+    {
+      "title": "II. The Argument",
+      "blocks": [
+        { "text": "PLACEHOLDER: an argument is a list of premises followed by a conclusion. Tap a premise to read its defence." },
+        {
+          "label": "P1",
+          "claim": "PLACEHOLDER: the first premise, stated in one sentence.",
+          "more": "PLACEHOLDER: the longer text that defends P1 appears here when the premise is clicked."
+        },
+        {
+          "label": "P2",
+          "claim": "PLACEHOLDER: the second premise.",
+          "more": "PLACEHOLDER: the defence of P2. A premise can have its own sub-premises, which open the same way.",
+          "premises": [
+            { "label": "P2.1", "claim": "PLACEHOLDER: a supporting sub-premise.", "more": "PLACEHOLDER: its defence." },
+            { "label": "P2.2", "claim": "PLACEHOLDER: another supporting sub-premise.", "more": "PLACEHOLDER: its defence." }
+          ]
+        },
+        {
+          "label": "C",
+          "conclusion": true,
+          "claim": "PLACEHOLDER: therefore, the conclusion.",
+          "more": "PLACEHOLDER: discussion of the conclusion."
+        }
+      ]
+    },
+    {
+      "title": "III. Objections and Replies",
+      "blocks": [
+        {
+          "label": "O1",
+          "claim": "PLACEHOLDER: an objection.",
+          "more": "PLACEHOLDER: the reply."
+        }
+      ]
+    }
+  ],
+  "bibliography": "PLACEHOLDER: Author, *Book Title* (Publisher, Year).\n\nAuthor, \"Article,\" *Journal* (Year)."
+}
