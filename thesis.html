@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BACHELOR'S THESIS BY CEM</title>
+<link rel="icon" type="image/png" href="./favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,200;0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet" />
+
+<style>
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+html,body{ min-height:100%; }
+body{
+  font-family:'Josefin Sans', sans-serif;
+  background:#0a0a0a;
+  color:#fff;
+}
+.bg{
+  position:fixed; inset:0; z-index:-1;
+  background:url("./assets/background.jpg") center/cover no-repeat;
+}
+.bg::after{ content:""; position:absolute; inset:0; background:rgba(0,0,0,0.82); }
+
+.wrap{
+  max-width:760px;
+  margin:0 auto;
+  padding:0 clamp(24px, 4vw, 60px) 120px;
+}
+
+.back{
+  display:inline-block; font-size:14px; letter-spacing:.08em;
+  color:rgba(255,255,255,0.5); text-decoration:none; transition:color .2s;
+}
+.back:hover{ color:rgba(255,255,255,0.9); }
+
+h1{
+  font-size:clamp(18px, 2.6vw, 30px); font-weight:200; letter-spacing:.06em;
+  text-align:center;
+}
+
+/* sticky header, same as the other pages */
+.page-head{ position:sticky; top:0; z-index:5; padding:24px 0 6px; pointer-events:none; }
+.page-head .back, .page-head h1{ text-shadow:0 0 1px #000, 0 0 2px #000, 0 0 3px #000, 0 0 4px #000, 0 0 5px #000, 0 0 7px #000, 0 0 9px #000, 0 0 12px #000, 0 0 16px #000, 0 0 22px rgba(0,0,0,0.85); }
+.page-head .back{ color:#808080; margin-bottom:10px; pointer-events:auto; }
+.page-head .back:hover{ color:#e6e6e6; }
+.page-head h1{ color:#8c8c8c; margin:0; }
+
+/* title block */
+.thesis-head{ text-align:center; margin:56px 0 48px; }
+.thesis-title{
+  font-size:clamp(22px, 3.2vw, 36px); font-weight:300; line-height:1.3;
+  letter-spacing:.02em; color:rgba(255,255,255,0.9);
+}
+.thesis-sub{ margin-top:14px; font-size:clamp(14px,1.5vw,17px); font-weight:300; font-style:italic; color:rgba(255,255,255,0.55); }
+.thesis-by{ margin-top:10px; font-size:13px; letter-spacing:.08em; color:rgba(255,255,255,0.4); }
+
+.tools{ display:flex; justify-content:center; gap:22px; margin-top:28px; }
+.tools button{
+  background:none; border:0; cursor:pointer; font:inherit; font-size:12px; letter-spacing:.12em;
+  color:rgba(255,255,255,0.4); transition:color .2s;
+}
+.tools button:hover{ color:rgba(255,255,255,0.9); }
+
+/* contents */
+.toc{ margin:0 auto 56px; max-width:520px; }
+.toc a{
+  display:block; padding:5px 0; text-align:center; text-decoration:none;
+  font-size:clamp(13px,1.3vw,15px); color:rgba(255,255,255,0.5); transition:color .2s;
+}
+.toc a:hover{ color:rgba(255,255,255,0.9); }
+
+/* body text */
+.section{ margin-bottom:56px; scroll-margin-top:90px; }
+.section-title{
+  font-size:clamp(15px, 1.8vw, 20px); font-weight:300; letter-spacing:.08em;
+  color:rgba(255,255,255,0.45); text-align:center; margin-bottom:26px;
+}
+.prose p{
+  font-size:clamp(15px,1.45vw,17px); line-height:1.8; font-weight:300;
+  color:rgba(255,255,255,0.72); margin-bottom:18px; text-align:justify; hyphens:auto;
+}
+.prose p:last-child{ margin-bottom:0; }
+.prose strong{ font-weight:400; color:rgba(255,255,255,0.9); }
+.section > .prose{ margin-bottom:22px; }
+
+/* premises: the claim is a button; its defence unfolds beneath it */
+.claim{ margin:10px 0; }
+.claim + .prose{ margin-top:22px; }
+.claim-btn{
+  display:flex; gap:16px; align-items:baseline; width:100%;
+  background:rgba(255,255,255,0.035); border:1px solid rgba(255,255,255,0.08); border-radius:3px;
+  padding:14px 18px; cursor:pointer; text-align:left; font:inherit; color:inherit;
+  transition:background .25s, border-color .25s;
+}
+.claim-btn:hover{ background:rgba(255,255,255,0.07); border-color:rgba(255,255,255,0.18); }
+.claim-btn:focus-visible{ outline:1px solid rgba(255,255,255,0.6); outline-offset:2px; }
+.claim-label{
+  flex:none; min-width:2.6em; font-size:13px; font-weight:400; letter-spacing:.08em;
+  color:rgba(255,255,255,0.45);
+}
+.claim-text{ flex:1; font-size:clamp(15px,1.5vw,18px); line-height:1.55; font-weight:300; color:rgba(255,255,255,0.88); }
+.claim-icon{
+  flex:none; width:10px; height:10px; position:relative; align-self:center; opacity:.5;
+  transition:transform .35s ease, opacity .2s;
+}
+.claim-icon::before, .claim-icon::after{ content:""; position:absolute; background:#fff; }
+.claim-icon::before{ left:0; right:0; top:4.5px; height:1px; }
+.claim-icon::after{ top:0; bottom:0; left:4.5px; width:1px; transition:transform .35s ease; }
+.claim.open > .claim-btn .claim-icon{ opacity:.9; }
+.claim.open > .claim-btn .claim-icon::after{ transform:scaleY(0); }
+.claim.open > .claim-btn{ background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.16); }
+
+/* conclusion: set off with a rule, like the line above a "therefore" */
+.claim.conclusion{ margin-top:22px; }
+.claim.conclusion > .claim-btn{ border-top:1px solid rgba(255,255,255,0.35); }
+.claim.conclusion .claim-label{ color:rgba(255,255,255,0.7); }
+
+.claim-more{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .4s cubic-bezier(.4,0,.2,1); }
+.claim.open > .claim-more{ grid-template-rows:1fr; }
+.claim-more > .inner{ overflow:hidden; min-height:0; }
+.claim-more .body{
+  padding:18px 0 8px 22px; margin-left:18px;
+  border-left:1px solid rgba(255,255,255,0.12);
+  opacity:0; transform:translateY(-6px); transition:opacity .35s ease, transform .35s ease;
+}
+.claim.open > .claim-more .body{ opacity:1; transform:none; transition-delay:.08s; }
+.claim-more .body > .prose{ margin-bottom:14px; }
+.claim-more .body .claim-text{ font-size:clamp(14px,1.4vw,16px); }
+
+.bib .prose p{ text-align:left; font-size:14px; padding-left:2em; text-indent:-2em; }
+
+/* entrance */
+.thesis-head, .toc, .section{ opacity:0; transform:translateY(18px); animation:fadeUp .6s ease forwards; }
+.toc{ animation-delay:.1s; }
+.section{ animation-delay:.2s; }
+@keyframes fadeUp{ to{ opacity:1; transform:none; } }
+@media(prefers-reduced-motion:reduce){
+  .thesis-head, .toc, .section{ animation:none; opacity:1; transform:none; }
+  .claim-more, .claim-more .body, .claim-icon, .claim-icon::after{ transition:none; }
+}
+
+@media(max-width:600px){
+  .page-head{ padding-top:24px; }
+  .thesis-head{ margin:36px 0 36px; }
+  .claim-btn{ padding:12px 14px; gap:12px; }
+  .claim-more .body{ padding-left:14px; margin-left:10px; }
+  .prose p{ text-align:left; }
+}
+
+.curtain{ position:fixed; inset:0; z-index:9999; background:#0a0a0a; }
+.curtain.enter{ animation:curtainOut .45s cubic-bezier(.4,0,.2,1) .05s both; }
+.curtain.exit-left{ animation:curtainInLeft .4s cubic-bezier(.4,0,.2,1) both; }
+@keyframes curtainOut{ from{transform:translateX(0)} to{transform:translateX(-100%)} }
+@keyframes curtainInLeft{ from{transform:translateX(-100%)} to{transform:translateX(0)} }
+</style>
+</head>
+
+<body>
+<div class="bg"></div>
+<div class="curtain enter"></div>
+<div class="wrap">
+  <div class="page-head">
+    <a class="back" href="./index.html">&larr; HOME</a>
+    <h1 id="title">BACHELOR'S THESIS</h1>
+  </div>
+  <div id="thesis"></div>
+</div>
+
+<script src="./site.js"></script>
+<script>
+(function(){
+  var inline = Site.inline, esc = Site.esc;
+
+  function paras(s){
+    if(!s) return '';
+    return '<div class="prose">' + String(s).split(/\n\s*\n/).map(function(p){
+      p = p.trim();
+      return p ? '<p>' + inline(p).replace(/\n/g, '<br>') + '</p>' : '';
+    }).join('') + '</div>';
+  }
+
+  var uid = 0;
+  function claimHTML(b){
+    var id = 'c' + (++uid);
+    var inner = paras(b.more) + (b.premises || []).map(block).join('');
+    var expandable = !!inner;
+    return '<div class="claim' + (b.conclusion ? ' conclusion' : '') + '">' +
+      '<button class="claim-btn" type="button"' + (expandable ? ' aria-expanded="false" aria-controls="' + id + '"' : ' disabled style="cursor:default"') + '>' +
+        (b.label ? '<span class="claim-label">' + esc(b.label) + '</span>' : '') +
+        '<span class="claim-text">' + inline(b.claim) + '</span>' +
+        (expandable ? '<span class="claim-icon" aria-hidden="true"></span>' : '') +
+      '</button>' +
+      (expandable ? '<div class="claim-more" id="' + id + '"><div class="inner"><div class="body">' + inner + '</div></div></div>' : '') +
+    '</div>';
+  }
+
+  function block(b){
+    if(b.claim) return claimHTML(b);
+    return paras(b.text);
+  }
+
+  function render(t){
+    var title = t.title || "BACHELOR'S THESIS";
+    document.getElementById('title').textContent = title;
+    document.title = title + ' BY CEM';
+    var secs = t.sections || [];
+    var h = '<header class="thesis-head">' +
+      (t.thesisTitle ? '<div class="thesis-title">' + inline(t.thesisTitle) + '</div>' : '') +
+      (t.subtitle ? '<div class="thesis-sub">' + inline(t.subtitle) + '</div>' : '') +
+      (t.byline ? '<div class="thesis-by">' + inline(t.byline) + '</div>' : '') +
+      '<div class="tools"><button type="button" data-all="open">OPEN ALL</button><button type="button" data-all="close">CLOSE ALL</button></div>' +
+    '</header>';
+    if(secs.length > 1){
+      h += '<nav class="toc">' + secs.map(function(s, i){
+        return '<a href="#s' + (i + 1) + '">' + inline(s.title) + '</a>';
+      }).join('') + '</nav>';
+    }
+    if(t.abstract){
+      h += '<section class="section"><h2 class="section-title">ABSTRACT</h2>' + paras(t.abstract) + '</section>';
+    }
+    secs.forEach(function(s, i){
+      h += '<section class="section" id="s' + (i + 1) + '">' +
+        (s.title ? '<h2 class="section-title">' + inline(s.title) + '</h2>' : '') +
+        (s.blocks || []).map(block).join('') +
+      '</section>';
+    });
+    if(t.bibliography){
+      h += '<section class="section bib"><h2 class="section-title">BIBLIOGRAPHY</h2>' + paras(t.bibliography) + '</section>';
+    }
+    var root = document.getElementById('thesis');
+    root.innerHTML = h;
+
+    function setOpen(claim, open){
+      var btn = claim.querySelector(':scope > .claim-btn');
+      if(!btn || btn.disabled) return;
+      claim.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    root.addEventListener('click', function(e){
+      var all = e.target.closest('[data-all]');
+      if(all){
+        var open = all.dataset.all === 'open';
+        root.querySelectorAll('.claim').forEach(function(c){ setOpen(c, open); });
+        return;
+      }
+      var btn = e.target.closest('.claim-btn');
+      if(btn) setOpen(btn.parentNode, !btn.parentNode.classList.contains('open'));
+    });
+    if(location.hash){
+      var target = document.getElementById(location.hash.slice(1));
+      if(target) target.scrollIntoView();
+    }
+  }
+
+  fetch('./thesis.json', { cache:'no-cache' })
+    .then(function(r){ if(!r.ok) throw new Error('thesis.json ' + r.status); return r.json(); })
+    .then(render)
+    .catch(function(){
+      document.getElementById('thesis').innerHTML = '<p style="text-align:center;margin-top:60px;color:rgba(255,255,255,0.5)">The thesis could not be loaded.</p>';
+    });
+  // apply the site's background/colour settings like the other pages
+  Site.load().catch(function(){});
+
+  document.querySelectorAll('a.back').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var href = a.href;
+      var c = document.createElement('div');
+      c.className = 'curtain exit-left';
+      document.body.appendChild(c);
+      sessionStorage.setItem('nav-back', '1');
+      setTimeout(function(){ window.location = href; }, 420);
+    });
+  });
+})();
+</script>
+</body>
+</html>

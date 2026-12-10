@@ -612,6 +612,7 @@ body{
   <a href="./about.html" data-page="about">ABOUT</a>
   <a href="./photos.html" data-page="photos">PHOTOS</a>
   <a href="./experiences.html" data-page="experiences">EXPERIENCES</a>
+  <a href="./thesis.html" class="page-link">BACHELOR&#39;S THESIS</a>
   <a href="#" class="contact-trigger" id="contactTrigger">CONTACT</a>
 </nav>
 
@@ -744,7 +745,19 @@ body{
 
   secClose.addEventListener('click', closeSection);
 
-  document.querySelectorAll('.nav a:not(.contact-trigger)').forEach(a => {
+  // pages that open on their own (not in the side panel), with the curtain wipe
+  document.querySelectorAll('.nav a.page-link').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      var href = a.href;
+      var cur = document.createElement('div');
+      cur.className = 'curtain exit';
+      document.body.appendChild(cur);
+      setTimeout(function(){ window.location = href; }, 380);
+    });
+  });
+
+  document.querySelectorAll('.nav a[data-page]').forEach(a => {
     a.addEventListener('click', e => {
       e.preventDefault();
       openSection(a.dataset.page);
