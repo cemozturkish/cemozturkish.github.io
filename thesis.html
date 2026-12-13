@@ -139,8 +139,12 @@ h1{
 }
 .chapters .sec-body{ margin-top:26px; }
 .resume-stack{ overflow-x:clip; }
+/* a second copy of the background, pinned over the page and cut to the height of the
+   stack: text scrolling up disappears behind the stacked titles. The phone keeps a fixed
+   layer in place while scrolling, so this never lags behind the way a script would. */
+.bg.stack-shade{ z-index:1; pointer-events:none; clip-path:inset(0 0 100% 0); -webkit-clip-path:inset(0 0 100% 0); }
 .resume-stack .stack-item{
-  position:sticky; z-index:1; cursor:pointer; line-height:1.3;
+  position:sticky; z-index:2; cursor:pointer; line-height:1.3;
   -webkit-tap-highlight-color:transparent;
   text-shadow:0 0 1px #000, 0 0 2px #000, 0 0 3px #000, 0 0 4px #000, 0 0 5px #000, 0 0 7px #000, 0 0 9px #000, 0 0 12px #000, 0 0 16px #000, 0 0 22px rgba(0,0,0,0.85);
 }
@@ -150,7 +154,7 @@ h1{
 }
 .resume-stack h2.exp-section-title:first-of-type{ margin-top:0 !important; }
 .resume-stack h2.exp-section-title:hover{ color:#bbb !important; }
-.resume-stack .stack-item{ transform-origin:50% 0; transition:transform .25s ease, top .25s ease, opacity .2s, color .2s; }
+.resume-stack .stack-item{ transform-origin:50% 0; transition:transform .25s ease, opacity .2s, color .2s; }
 .resume-stack .stack-item.tucked{ opacity:0; pointer-events:none; }
 .resume-stack .stack-item.stuck{ transform:scale(var(--rs, 1)); }
 .resume-stack.measure-collapsed .stack-item{ height:auto !important; transition:none; }
@@ -199,13 +203,12 @@ h1{
 
 /* entrance */
 .thesis-head, .toc, .section{ opacity:0; transform:translateY(18px); animation:fadeUp .6s ease forwards; }
-.chapters{ opacity:0; animation:fadeIn .6s ease .2s forwards; }
-@keyframes fadeIn{ to{ opacity:1; } }
+/* (no fade on .chapters: an opacity animation would put the titles under the pinned background copy) */
 .toc{ animation-delay:.1s; }
 .section{ animation-delay:.2s; }
 @keyframes fadeUp{ to{ opacity:1; transform:none; } }
 @media(prefers-reduced-motion:reduce){
-  .thesis-head, .toc, .section, .chapters{ animation:none; opacity:1; transform:none; }
+  .thesis-head, .toc, .section{ animation:none; opacity:1; transform:none; }
   .claim-more, .claim-more .body, .claim-icon, .claim-icon::after{ transition:none; }
 }
 
@@ -229,6 +232,7 @@ h1{
 
 <body>
 <div class="bg"></div>
+<div class="bg stack-shade" aria-hidden="true"></div>
 <div class="curtain enter"></div>
 <div class="wrap">
   <div class="page-head">
@@ -315,7 +319,7 @@ h1{
     h += '<div class="chapters" id="chapters">';
     secs.forEach(function(s, i){
       h += '<h2 class="exp-section-title" data-sec="s' + (i + 1) + '">' + inline(s.title || '') + '</h2>' +
-        '<div class="sec-body stack-clip">' + (s.blocks || []).map(block).join('') + '</div>';
+        '<div class="sec-body">' + (s.blocks || []).map(block).join('') + '</div>';
     });
     // closing line and download: no title of their own, but they still slide under the stack
     var end = '';
@@ -324,19 +328,27 @@ h1{
       end += '<div class="download"><h2 class="section-title">' + inline(t.pdfTitle || 'READ THE FULL THESIS') + '</h2>' +
         '<a href="' + esc(Site.src(t.pdf)) + '" download>DOWNLOAD PDF</a>' + (t.pdfNote ? '<p>' + inline(t.pdfNote) + '</p>' : '') + '</div>';
     }
-    if(end) h += '<h2 class="exp-section-title"></h2><div class="sec-body stack-clip end">' + end + '</div>';
+    if(end) h += '<h2 class="exp-section-title"></h2><div class="sec-body end">' + end + '</div>';
     if(t.bibliography){
-      h += '<h2 class="exp-section-title" data-sec="bibliography">BIBLIOGRAPHY</h2><div class="sec-body stack-clip bib">' + paras(t.bibliography) + '</div>';
+      h += '<h2 class="exp-section-title" data-sec="bibliography">BIBLIOGRAPHY</h2><div class="sec-body bib">' + paras(t.bibliography) + '</div>';
     }
     h += '</div>';
     var root = document.getElementById('thesis');
     root.innerHTML = h;
 
+    // opening or closing something changes the page's length: measure the stack again
+    // once, after the animation, rather than on every frame of it
+    var relayoutTimer = null;
+    function relayout(){
+      clearTimeout(relayoutTimer);
+      relayoutTimer = setTimeout(function(){ Site.relayoutResume(); shade(); }, 450);
+    }
     function setOpen(claim, open){
       var btn = claim.querySelector(':scope > .claim-btn');
       if(!btn || btn.disabled) return;
       claim.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      relayout();
     }
     // a chapter link jumps the same way tapping a stacked title does
     function goTo(id){
@@ -358,6 +370,7 @@ h1{
         var chart = cell.closest('.chart'), more = chart.querySelector('.chart-more');
         var wasOn = cell.classList.contains('on');
         chart.querySelectorAll('td button').forEach(function(x){ x.classList.remove('on'); x.setAttribute('aria-expanded', 'false'); });
+        relayout();
         if(wasOn){ more.classList.remove('open'); return; }
         cell.classList.add('on');
         cell.setAttribute('aria-expanded', 'true');
@@ -369,8 +382,33 @@ h1{
       if(btn) setOpen(btn.parentNode, !btn.parentNode.classList.contains('open'));
     });
     var chapters = document.getElementById('chapters');
+    var head = document.querySelector('.page-head');
+    var shadeEl = document.querySelector('.stack-shade');
+    // the pinned background copy reaches down to the bottom of the stacked titles
+    var shadeH = -1;
+    function shade(){
+      var line = head.getBoundingClientRect().bottom;
+      chapters.querySelectorAll('.stack-item.stuck:not(.tucked)').forEach(function(t){
+        line = Math.max(line, t.getBoundingClientRect().bottom);
+      });
+      line = Math.round(line + 2);
+      if(line === shadeH) return;
+      shadeH = line;
+      var v = 'inset(0 0 calc(100% - ' + line + 'px) 0)';
+      shadeEl.style.clipPath = v; shadeEl.style.webkitClipPath = v;
+    }
+    var ticking = false;
+    window.addEventListener('scroll', function(){
+      if(ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){ ticking = false; shade(); });
+    }, { passive:true });
+    window.addEventListener('resize', function(){ requestAnimationFrame(shade); });
+    // titles shrink as they join the stack: settle the line once they've finished
+    chapters.addEventListener('transitionend', function(e){ if(e.target.classList.contains('stack-item')) shade(); });
     requestAnimationFrame(function(){
-      Site.stackResume(chapters, window, document.querySelector('.page-head'), document.getElementById('title'), 0.9);
+      Site.stackResume(chapters, window, head, document.getElementById('title'), 0.9);
+      shade();
       if(location.hash) goTo(location.hash.slice(1));
     });
   }
