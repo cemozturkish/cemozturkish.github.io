@@ -515,7 +515,10 @@
     a = a || {};
     var eduTitle = typeof a.educationTitle === 'string' ? a.educationTitle : 'EDUCATION';
     var textTitle = typeof a.textTitle === 'string' ? a.textTitle : 'ABOUT ME';
-    var text = paragraphsHTML(a.text);
+    // the words "senior thesis" open a small card about the thesis (see thesisCard)
+    var text = paragraphsHTML(a.text).replace(/senior thesis/i, function(m){
+      return '<a href="./thesis.html" class="thesis-ref" role="button" aria-haspopup="dialog">' + m + '</a>';
+    });
     var h = '<div class="about-edu">' +
       (eduTitle ? '<h2 class="about-section-title">' + inline(eduTitle) + '</h2>' : '') +
       educationHTML(a.education) + '</div>';
@@ -578,6 +581,88 @@
       io.observe(img);
     });
   }
+
+  // Small card about the thesis, opened from "senior thesis" in the About text, with a
+  // button to the thesis page. Title and subtitle come from thesis.json.
+  var thesisInfo = null;
+  function thesisCard(){
+    var css = document.createElement('style');
+    css.textContent =
+      'a.thesis-ref{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,0.45);' +
+        'text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer;transition:text-decoration-color .2s,color .2s}' +
+      'a.thesis-ref:hover,a.thesis-ref.on{color:#fff;text-decoration-color:#fff}' +
+      '.thesis-pop{position:fixed;z-index:9000;width:min(300px,calc(100vw - 32px));padding:18px 20px 16px;' +
+        'background:rgba(12,12,12,0.97);border:1px solid rgba(255,255,255,0.16);border-radius:4px;' +
+        'box-shadow:0 12px 40px rgba(0,0,0,0.6);font-family:"Josefin Sans",sans-serif;text-align:left;' +
+        'opacity:0;transform:translateY(6px);transition:opacity .2s ease,transform .2s ease}' +
+      '.thesis-pop.show{opacity:1;transform:none}' +
+      '.thesis-pop .tp-label{font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,0.4)}' +
+      '.thesis-pop .tp-title{margin-top:8px;font-size:16px;font-weight:300;letter-spacing:.05em;line-height:1.35;color:rgba(255,255,255,0.92)}' +
+      '.thesis-pop .tp-sub{margin-top:6px;font-size:12px;font-style:italic;font-weight:300;line-height:1.45;color:rgba(255,255,255,0.55)}' +
+      '.thesis-pop .tp-go{display:block;margin-top:14px;padding:9px 12px;text-align:center;font-size:11px;letter-spacing:.12em;' +
+        'color:rgba(255,255,255,0.85);text-decoration:none;border:1px solid rgba(255,255,255,0.3);border-radius:3px;transition:background .2s,color .2s}' +
+      '.thesis-pop .tp-go:hover{background:rgba(255,255,255,0.1);color:#fff}';
+    document.head.appendChild(css);
+
+    var pop = null, from = null;
+    function close(){
+      if(!pop) return;
+      var p = pop; pop = null;
+      if(from) from.classList.remove('on');
+      p.classList.remove('show');
+      setTimeout(function(){ p.remove(); }, 200);
+    }
+    function info(){
+      if(!thesisInfo){
+        thesisInfo = fetch('./thesis.json', { cache:'no-cache' })
+          .then(function(r){ return r.ok ? r.json() : {}; })
+          .catch(function(){ return {}; });
+      }
+      return thesisInfo;
+    }
+    function open(link){
+      close();
+      from = link;
+      link.classList.add('on');
+      var p = pop = document.createElement('div');
+      p.className = 'thesis-pop';
+      p.setAttribute('role', 'dialog');
+      // clicks inside the card mustn't count as "outside" (the home page closes its panel then)
+      p.addEventListener('click', function(e){ e.stopPropagation(); });
+      document.body.appendChild(p);
+      info().then(function(t){
+        if(pop !== p) return;
+        var href = link.getAttribute('href');
+        if(/[?&]preview=1\b/.test(location.search)) href += '?preview=1';
+        p.innerHTML = '<div class="tp-label">SENIOR THESIS</div>' +
+          '<div class="tp-title">' + inline(t.thesisTitle || "Bachelor's Thesis") + '</div>' +
+          (t.subtitle ? '<div class="tp-sub">' + inline(t.subtitle) + '</div>' : '') +
+          '<a class="tp-go" href="' + esc(href) + '">GO TO THE THESIS PAGE &rarr;</a>';
+        // below the words if there's room, otherwise above; kept on screen
+        var r = link.getClientRects()[0] || link.getBoundingClientRect();
+        var w = p.offsetWidth, h = p.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+        var left = Math.max(16, Math.min(vw - w - 16, r.left + r.width / 2 - w / 2));
+        var top = r.bottom + 10;
+        if(top + h > vh - 12) top = Math.max(12, r.top - h - 10);
+        p.style.left = left + 'px';
+        p.style.top = top + 'px';
+        requestAnimationFrame(function(){ p.classList.add('show'); });
+      });
+    }
+    document.addEventListener('click', function(e){
+      var link = e.target.closest && e.target.closest('a.thesis-ref');
+      if(link){
+        e.preventDefault();
+        if(pop && from === link) close(); else open(link);
+        return;
+      }
+      close();
+    });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+    window.addEventListener('scroll', close, true);
+    window.addEventListener('resize', close);
+  }
+  thesisCard();
 
   window.Site = {
     load: load,
