@@ -1,52 +1,334 @@
 {
   "title": "BACHELOR'S THESIS",
-  "thesisTitle": "Title of the Thesis",
-  "subtitle": "A senior thesis in Philosophy, Politics, and Economics",
-  "byline": "Hasan Cem Öztürk · Pitzer College · 2026",
-  "abstract": "PLACEHOLDER: the abstract goes here. Paragraphs are separated by a blank line, and *italic* and **bold** work.",
+  "thesisTitle": "Democracy as a Virtue",
+  "subtitle": "Reimagining Philosopher-Kings in the Wake of the 21st Century",
+  "byline": "Cem Öztürk · Philosophy, Politics, and Economics · Pomona College",
+  "abstractTitle": "IN SHORT",
+  "abstract": "Can a society learn the way a person does? I think it can, and that democracy is how it does it.\n\nThis page is my senior thesis rebuilt as an argument. Every claim is a single sentence. **Tap one to read why I believe it.** Some open into smaller claims that hold them up. If you only read the claims themselves, you should still be able to walk from the first premise to the conclusion.\n\nThe argument runs like this: no one can feel what another person feels; we grow only through consequences we own; a society is no different; and democracy is the only arrangement in which the people who choose are the people who bear the consequences. That makes democracy less a system than a **virtue**: a practice a society has to keep doing, the way a person keeps practising courage.",
   "sections": [
     {
-      "title": "I. Introduction",
+      "title": "I. The Picture",
       "blocks": [
-        { "text": "PLACEHOLDER: ordinary paragraphs of the thesis go in a \"text\" block.\n\nA blank line starts a new paragraph." }
+        {
+          "note": "Before the argument, a picture. Nothing in this section is a premise. It is the image the argument grew out of: as above, so below. The same pattern shows up at every scale, from particles to people to politics."
+        },
+        {
+          "claim": "Everything happens between two kinds of sameness.",
+          "more": "The early universe was remarkably uniform: a smooth, hot soup with almost no difference anywhere. The far future, the so-called heat death, is uniform too, with everything spread out evenly. Entropy is the drift toward that sameness. It is not chaos so much as the slow loss of difference.\n\nEverything interesting lives in between. Stars, planets, cells, people and societies are temporary islands of difference. Life is matter's first attempt to keep difference alive *from within*: a cell spends energy to hold a boundary between inside and outside, and when that boundary dissolves, it dies. To live is to resist sameness for one more moment."
+        },
+        {
+          "claim": "Nothing holds still. Everything that lasts, swings.",
+          "more": "The heart does not hold still; it beats. Lungs expand and contract. Neurons fire and recover; ecosystems grow and decay. Life is not steady. *It steadies itself.* Stability is a rhythm, not a stillness.\n\nWe swing above and below our balance point. Sometimes we overdo, sometimes we hold back, and the body tells us through pain. Societies swing too: right, then left, then right again. The aim is never to stop the pendulum. It is to keep it from flying off its hinge."
+        },
+        {
+          "claim": "Up and down are the same thing, seen from different places.",
+          "more": "An electron's spin is measured as *up* or *down*, but what counts as up depends on the direction you measure from. Turn the instrument and the answer changes. The particle hasn't changed; your position has.\n\nWe are measuring instruments too. Every observation is made from somewhere. We judge people, form opinions and take sides, always from a position. And as three-dimensional beings, we keep flattening a many-sided world onto a single line. **Left and right** in politics are two positions on one pendulum, and which one looks \"up\" depends on where you stand.\n\n*This is an image, not a proof. Physics doesn't tell us how to govern. It shows a pattern worth noticing.*"
+        },
+        {
+          "text": "So: everything lives between extremes, everything swings, and where you stand decides what you see. Now the argument."
+        }
       ]
     },
     {
-      "title": "II. The Argument",
+      "title": "II. Perspective",
       "blocks": [
-        { "text": "PLACEHOLDER: an argument is a list of premises followed by a conclusion. Tap a premise to read its defence." },
         {
           "label": "P1",
-          "claim": "PLACEHOLDER: the first premise, stated in one sentence.",
-          "more": "PLACEHOLDER: the longer text that defends P1 appears here when the premise is clicked."
+          "claim": "No one can feel what another person feels.",
+          "more": "You can see my face, hear my words, even scan my brain, but you cannot have my pain. A feeling belongs to the person who has it. Only they live it from the inside, and only they can fully interpret what it is trying to tell them.\n\nThe body speaks before the mind does. Pain and pleasure are older than words; they are the first language every organism learns. The mind's job is to interpret what the body already knows, and that interpretation happens in one place only: inside the person feeling it."
         },
         {
           "label": "P2",
-          "claim": "PLACEHOLDER: the second premise.",
-          "more": "PLACEHOLDER: the defence of P2. A premise can have its own sub-premises, which open the same way.",
+          "claim": "So everyone sees from a place no one else can stand. That is why humans are opinionated beings.",
+          "more": "Opinions aren't a defect in human nature. They are what a private perspective produces. Look at how many people have tried to define what a human being is. That fact alone tells you something: we are opinionated. People build whole lives, ideologies and nations around their beliefs.\n\nThis is not a flaw to be fixed. It is the shape of consciousness itself. It also changes what **objectivity** means. Objectivity is not the absence of perspective, since nobody has that. It is the balance reached when many perspectives talk to each other, the way no single neuron understands the brain but the brain still thinks."
+        }
+      ]
+    },
+    {
+      "title": "III. Pain and Ownership",
+      "blocks": [
+        {
+          "label": "P3",
+          "claim": "We grow through consequences. Pain is meant to be felt.",
+          "more": "Touch the fire, get burned, and you learn that fire burns. If it hadn't hurt, why would you change? Pain is not a punishment; it is information. It tells you a balance has been broken.\n\nThe mind works the same way. When two of our beliefs collide, the discomfort we feel (what Festinger called *cognitive dissonance*) shows up in the brain much like pain. That is why learning hurts: it repeats the oldest cycle of life, which is feel, adjust and correct. **Pain is not pathology but pedagogy.**"
+        },
+        {
+          "label": "P4",
+          "claim": "A consequence only teaches the one who owns it.",
+          "more": "When the choice was someone else's, there is always an exit: blame. That is what scapegoating is. It moves a consequence off yourself and onto somebody else. You still feel the pain, but you don't have to learn anything from it, because in your mind it was never yours.",
           "premises": [
-            { "label": "P2.1", "claim": "PLACEHOLDER: a supporting sub-premise.", "more": "PLACEHOLDER: its defence." },
-            { "label": "P2.2", "claim": "PLACEHOLDER: another supporting sub-premise.", "more": "PLACEHOLDER: its defence." }
+            {
+              "label": "EXAMPLE",
+              "claim": "Mom knows best?",
+              "more": "Say I don't know what's best for me, and my mom does. She decides for me.\n\nIf it goes badly, I blame her. *I would have been fine if she'd let me do it my way.* No growth.\n\nIf it goes well, I still have nothing to compare it to. I never find out what would have happened if I'd followed my own judgment. Maybe I'd blame her for that, too. Either way, no growth.\n\nBut if I do what *I* thought was best and it goes badly, nobody is left to blame. My mom let me choose, and I chose. That pain is a **catalyst**, and now I learn.\n\nThat leads to a strange conclusion: **a failure you own can be worth more than a success you didn't choose.** The chart below lays out all four cases."
+            }
           ]
+        },
+        {
+          "chart": {
+            "title": "WHO CHOSE × HOW IT WENT",
+            "cols": [
+              "It went well",
+              "It went badly"
+            ],
+            "rows": [
+              {
+                "head": "I chose",
+                "cells": [
+                  {
+                    "text": "Confidence",
+                    "more": "My judgment is confirmed. I learn a little, mostly that I can trust myself. Useful, but not the deepest lesson."
+                  },
+                  {
+                    "text": "Catalyst",
+                    "highlight": true,
+                    "more": "There's nobody to blame. The pain is mine and so is the lesson. This is the square where people actually change, and it is the one we try hardest to avoid."
+                  }
+                ]
+              },
+              {
+                "head": "Someone else chose",
+                "cells": [
+                  {
+                    "text": "No comparison",
+                    "more": "Things are fine, but I can never know whether my own choice would have been better or worse. I learn nothing about my own judgment. What grows is dependence."
+                  },
+                  {
+                    "text": "Scapegoat",
+                    "more": "A target is ready-made. Learning becomes optional, and it is usually declined. The pain is real, but the lesson is lost."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "label": "P5",
+          "claim": "We can only fully own choices made from our own perspective, including the wrong ones.",
+          "more": "This follows from P1. If only I can live my experience, then only a choice made from inside it can be fully mine.\n\nNotice what this does *not* say. It doesn't claim I always know what's best for me; maybe my mom really does. The point is not who is **right**. It is who can **own** the outcome. Aristotle saw that character is formed through practice, and practice always includes the possibility of getting it wrong. A person who is never allowed to choose is never allowed to err, and so is never allowed to grow."
+        },
+        {
+          "label": "C1",
+          "conclusion": true,
+          "claim": "So a person grows by choosing for themselves and owning the result. Not because they know best, but because owned pain is the only pain that teaches.",
+          "more": "This is not selfishness. \"Do what's best for you\" here doesn't mean \"look out for number one.\" It means: *don't scapegoat. You are responsible.* Responsibility and accountability are not burdens added on top of freedom. They are what make freedom worth anything, because they are how freedom turns into learning."
+        }
+      ]
+    },
+    {
+      "title": "IV. From the Self to the Society",
+      "blocks": [
+        {
+          "text": "Everything above is about one person. But as above, so below: a society is also a body that feels, swings and has to correct itself."
+        },
+        {
+          "label": "P6",
+          "claim": "Life swings like a pendulum, and growth means correcting back toward the mean.",
+          "more": "Aristotle described virtue as a **mean between two vices**: courage sits between cowardice and recklessness, generosity between stinginess and waste. The mean isn't the arithmetic middle. It depends on the person and the moment, and you can't learn it from a book. You find it by acting, missing, noticing and correcting, until balance becomes habit.\n\nSocieties do the same thing. A society swings right and feels the pain of that extreme, then swings left and feels a different pain. The pendulum never stops, and it shouldn't. *Perfection would mean silence; balance demands motion.* What matters is whether each swing teaches."
+        },
+        {
+          "label": "P7",
+          "claim": "A society corrects itself only when its people own its choices.",
+          "more": "Protest, dissent, criticism and unrest are a society's nerve signals, its way of saying the mean has been lost. Disorder is inevitable. What matters is the response.\n\nBut a signal only leads to correction if it reaches someone who can't pass it on. When the pain of a bad decision lands on people who didn't make it, the same thing happens as in the mom example: it gets blamed, not learned from."
+        },
+        {
+          "label": "P8",
+          "claim": "In a democracy, the people who choose are the people who bear the consequences.",
+          "more": "Under autocracy, the one who decides and the many who live with the result are different people. So blame always has somewhere to go. The ruler blames enemies, foreigners or the people; the people blame the ruler. **Autocracy is scapegoating built into the system**, and a system that can always blame someone can never learn.\n\nDemocracy reconnects choice and consequence. If you blame the government you elected, you are blaming yourselves. That is uncomfortable, and that discomfort is the point."
+        },
+        {
+          "chart": {
+            "title": "THE SCAPEGOAT GAME",
+            "corner": "Ruler ↓ · People →",
+            "cols": [
+              "People own",
+              "People blame"
+            ],
+            "rows": [
+              {
+                "head": "Ruler owns",
+                "cells": [
+                  {
+                    "text": "Society learns",
+                    "highlight": true,
+                    "more": "Both sides face the consequences. Mistakes are named, corrected and remembered. The pendulum keeps swinging, but back toward the mean."
+                  },
+                  {
+                    "text": "Ruler carries it all",
+                    "more": "The leader takes responsibility; the people stop learning. Dependence grows. This is the old dream of the philosopher-king, and it is a quiet trap."
+                  }
+                ]
+              },
+              {
+                "head": "Ruler blames",
+                "cells": [
+                  {
+                    "text": "People carry it all",
+                    "more": "The people try to own what happened, but the one who actually decided never learns. Their effort keeps hitting a wall."
+                  },
+                  {
+                    "text": "Nobody learns",
+                    "more": "Everyone has someone to point at. For each side alone, blaming is the safe move, so both make it, and everyone ends up worse off. That is a classic **prisoner's dilemma**. The society swings to extremes because no swing is ever owned.\n\nDemocracy changes the payoffs. When the people chose the ruler, blaming the ruler means blaming themselves, so owning becomes the move that makes sense."
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "label": "C",
           "conclusion": true,
-          "claim": "PLACEHOLDER: therefore, the conclusion.",
-          "more": "PLACEHOLDER: discussion of the conclusion."
+          "claim": "So democracy is how a society learns its way toward the mean. It never stops swinging, but it can always correct.",
+          "more": "I'm not saying democracy is perfect, or that the universe demands it. I'm saying what it **does**: it is the collective version of the same feedback loop that keeps every living thing alive. Parliaments, courts, elections and a free press are not just bureaucracy. They are instruments of feedback, built to slow reaction down into reflection.\n\nThe health of a democracy, like the health of a body, isn't measured by never getting sick. It is measured by its **capacity to recover**."
         }
       ]
     },
     {
-      "title": "III. Objections and Replies",
+      "title": "V. The Philosopher-King, Multiplied",
       "blocks": [
         {
+          "claim": "Plato's philosopher-king was the right ideal in the wrong place.",
+          "more": "Plato watched Athenian democracy put his teacher Socrates to death, and out of that grief came the *Republic*'s great image: a ruler wise enough to see true proportion and govern by it. It is a dream of balance without conflict.\n\nHis mistake was imagining that balance could belong to **one person**. By the argument above, it can't. Pain owned by a single ruler teaches only that ruler, and everyone else is left with a scapegoat. Balance can't be delegated. It has to be practised by everyone."
+        },
+        {
+          "claim": "Democracy divides the philosopher-king into many.",
+          "more": "Each citizen becomes a fragment of that reflective crown. The Enlightenment took the first step: Kant moved the throne inward, into **autonomy**, the person who governs themselves by a law they give themselves. The philosopher-king stopped being a person and became a principle.\n\nThose who see the light must return to the cave, not to reign but to share it. Wisdom hoarded becomes arrogance, and enlightenment kept to oneself becomes tyranny."
+        },
+        {
+          "claim": "Atatürk: the philosopher-king who made himself unnecessary.",
+          "more": "Out of the ruins of an empire, Mustafa Kemal Atatürk tried to build a nation by awakening its reason rather than commanding it. Secular education, a new alphabet and the abolition of the caliphate were acts of balance, holding a trembling country between a past that suffocated it and a future that might devour it.\n\nHe despised kingship. He had watched thrones rot and believed no nation could stay alive while kneeling before one man. **To rule, for him, was to abolish ruling.** \"Sovereignty unconditionally belongs to the nation.\"\n\nHolding the mean alone cost him his health, and when he died in 1938 a nation mourned as if one organism had lost its heartbeat. But the balance he had carried by will alone had passed into the people. His death proved his success: *the philosopher-king dissolving into the democracy he created.* He is both inspiration and warning. A philosopher-king can build, but democracy has to inherit."
+        }
+      ]
+    },
+    {
+      "title": "VI. The Threat Today",
+      "blocks": [
+        {
+          "claim": "The oldest myth in politics is the promise of rescue.",
+          "more": "When freedom gets complicated and people get tired, the call for someone to *save us* grows louder. Plato already described it: a people exhausted by disorder turning to whoever promises order.\n\nLook at it through the argument above. Wanting a saviour is **scapegoating in advance**: handing over the choice so that you can hand over the blame. Today's strongmen rarely abolish democracy. They perform it, wearing the people's vocabulary as a costume while hollowing out the people's ability to think together.\n\nBut democracy was never meant to rescue. It was meant to remind us that **no one is coming**, and that the work of rescue is shared."
+        },
+        {
+          "claim": "Democracy runs on attention the way a body runs on energy.",
+          "more": "\"A wealth of information creates a poverty of attention,\" Herbert Simon wrote in 1971. Today, platforms compete not for our consent but for our consciousness. Outrage travels faster than nuance, and the new tyranny is less censorship than **noise**.\n\nWhen attention collapses, the feedback loop breaks: a society can no longer feel its own pain. That is why a free press matters so much. Journalism is how a society *sees its consequences*, and silencing it is a way of not touching the fire. As Maria Ressa puts it: \"Without facts, you can't have truth. Without truth, you can't have trust. Without trust, we have no shared reality, no democracy.\""
+        },
+        {
+          "claim": "When thought slows, power centralizes.",
+          "more": "When people are overwhelmed, a society's distributed intelligence collapses into centralized emotion. Anger produces certainty even as it destroys accuracy. Aristotle had a word for knowing what's right and failing to do it: *akrasia*, weakness of will. A distracted democracy is an akratic one.\n\nThere is a quieter trap too: **survivorship bias**, the belief that whatever has lasted must be right. Democracies that survive start to treat their survival as proof, and stop listening to what has fallen away."
+        }
+      ]
+    },
+    {
+      "title": "VII. Democracy as a Virtue",
+      "blocks": [
+        {
+          "text": "If democracy is a feedback loop, then it isn't something a country *has*. It is something its people *do*. In Aristotle's language it is a **virtue**: a habit of balance, practised until it becomes second nature. So what does practising it look like?"
+        },
+        {
+          "claim": "To live democratically is to live attentively.",
+          "more": "Democracy begins not in parliament but in perception: in being willing to question your own assumptions before condemning someone else's. In an economy built to harvest attention, pausing before you react is a small act of resistance. Simone Weil called attention \"the rarest and purest form of generosity.\""
+        },
+        {
+          "claim": "Disagreement is data, not danger.",
+          "more": "Dissent is the civic version of pain: a signal that something is out of balance. To be democratic is to stay skeptical without becoming cynical, to doubt in good faith, and to have the courage to let others be right sometimes. In a century addicted to outrage, that is a kind of heroism."
+        },
+        {
+          "claim": "Silence is also a vote.",
+          "more": "Responsibility includes passivity. When we act together, by voting, protesting or simply looking away, the consequences are shared. Absence is itself a political act, and ignorance is also a contribution. Owning your choices means owning these ones too."
+        },
+        {
+          "claim": "Democracy's fragility is not its flaw. It is its form.",
+          "more": "A heart is strong because it moves, not because it is still. A system that depends on judgment will always be unstable, because judgment belongs to fallible beings. But democracy errs **in public**, where error can be seen and corrected. The courage to err, correct and begin again is what separates democracy from despotism."
+        }
+      ]
+    },
+    {
+      "title": "VIII. Objections and Replies",
+      "blocks": [
+        {
+          "note": "An argument is only as good as the strongest case against it. Tap an objection to read my reply."
+        },
+        {
           "label": "O1",
-          "claim": "PLACEHOLDER: an objection.",
-          "more": "PLACEHOLDER: the reply."
+          "claim": "But people don't always know what's best for themselves.",
+          "more": "Agreed, and the argument never needed them to. The mom example *assumes* my mom knows better. The claim is about **ownership, not accuracy**. Even a worse choice, made and owned by me, can teach me something that a better choice made for me never will."
+        },
+        {
+          "label": "O2",
+          "claim": "People blame others even for choices they made themselves.",
+          "more": "They do. So scapegoating doesn't make learning *impossible*. It makes learning **optional**.\n\nBut if something is optional, choosing not to do it is also a choice, and that one is yours too. Responsibility goes all the way down. When you chose for yourself, the lesson keeps knocking even while you blame. When someone else chose, you never have to open the door. This is where most people get stuck: the lesson is offered, and they decline it."
+        },
+        {
+          "label": "O3",
+          "claim": "Aristotle himself ranked democracy as a corrupted form of government.",
+          "more": "He did. For Aristotle, *democracy* meant rule by the poor majority in their own interest. The best constitution he thought achievable was **polity**: a mixed system, carried by a strong middle class, that blends democracy with oligarchy. It is itself a mean between two extremes (*Politics* 1295b).\n\nModern constitutional democracy, with elections, courts, a free press and checks on every branch, is much closer to Aristotle's polity than to the democracy he criticized. What I'm defending is that feedback-driven, self-correcting kind of democracy."
+        },
+        {
+          "label": "O4",
+          "claim": "Kant rejected the doctrine of the mean.",
+          "more": "True. In his *Doctrine of Virtue*, Kant argues that virtue is not a midpoint between two vices. I am not claiming Kant was secretly Aristotelian. My claim is narrower: Kant moved the philosopher-king **inward**. Autonomy, governing yourself by a law you give yourself, is exactly the self-rule democracy asks of every citizen. Kant supplies the self-government; Aristotle supplies the balance."
+        },
+        {
+          "label": "O5",
+          "claim": "An analogy between the cosmos and politics proves nothing.",
+          "more": "Right, which is why the picture in Section I is not part of the argument. The argument stands on P1 to P8 without any physics. What the picture shows is a shared **structure**, not a shared cause: feel the imbalance, correct, repeat. That structure is worth noticing wherever it shows up, and the argument shows why it matters for societies in particular."
+        },
+        {
+          "label": "O6",
+          "claim": "Shouldn't the votes of the informed count for more?",
+          "more": "That instinct betrays what democracy is for. **The point of democracy is not to reward intellect but to bind fate**: to tie people together through shared consequence.\n\nWanting your vote to count for more is really wanting to be excused from persuasion, from the work of teaching, listening and convincing. If you fear others will vote for a demagogue, the task is not to silence them but to engage them. That is democracy's design: it forces us into relationship with each other."
+        },
+        {
+          "label": "O7",
+          "claim": "Democracies elect demagogues, and Athens even executed Socrates.",
+          "more": "They do, and it did. The trial of Socrates is democracy's shadow: a city so afraid of self-examination that it silenced its own conscience.\n\nBut look at what follows. Democracy errs publicly, so it can see its errors, and it keeps the means to undo them. A democracy can vote a demagogue out. A tyranny has no such feedback. The argument never claimed democracy avoids pain, only that it is the system that can **learn** from it."
+        }
+      ]
+    },
+    {
+      "title": "IX. What I Believe",
+      "blocks": [
+        {
+          "note": "These are convictions, not conclusions. The argument supports them, but it doesn't prove them."
+        },
+        {
+          "claim": "Pain is a teacher, not an enemy.",
+          "more": "Not that suffering is good, but that avoiding every discomfort means avoiding every lesson. The goal isn't to feel less. It is to listen better."
+        },
+        {
+          "claim": "No one is coming to save us, and that is good news.",
+          "more": "If no saviour is coming, then the work is ours, and so is the power. Waiting for rescue is the only way to be truly helpless."
+        },
+        {
+          "claim": "Attention is love by another name.",
+          "more": "To pay real attention to someone is to try to see the world as another mind experiences it. It is the closest we can get to feeling what someone else feels, and it is where democracy actually starts."
+        },
+        {
+          "claim": "We need fewer saviours and more conveners.",
+          "more": "The leaders worth having keep the conversation going instead of ending it. The goal is a society where no one has to carry the balance alone."
+        }
+      ]
+    },
+    {
+      "title": "X. Open Questions",
+      "blocks": [
+        {
+          "note": "Things I am still thinking about."
+        },
+        {
+          "claim": "Where exactly is the mean for a society, and who gets to say?"
+        },
+        {
+          "claim": "Can a people truly own its choices when its attention is engineered by someone else?"
+        },
+        {
+          "claim": "Does this pattern really repeat at every scale, or do I see it everywhere because I'm looking for it?"
         }
       ]
     }
   ],
-  "bibliography": "PLACEHOLDER: Author, *Book Title* (Publisher, Year).\n\nAuthor, \"Article,\" *Journal* (Year)."
+  "closingQuote": "The republic of the future will be governed not by the best among us, but by the best within us.",
+  "closingQuoteCite": "",
+  "pdf": "",
+  "pdfNote": "The full academic version, with chapters on Athens, the Enlightenment and the crisis of attention.",
+  "bibliography": "Arendt, H. (1958). *The Human Condition*. University of Chicago Press.\n\nArendt, H. (1963). *Eichmann in Jerusalem: A Report on the Banality of Evil*. Viking Press.\n\nAristotle. (2014). *Nicomachean Ethics* (R. Crisp, Trans.). Cambridge University Press.\n\nAristotle. (2017). *Politics* (C. D. C. Reeve, Trans.). Hackett.\n\nBarrett, L. F. (2017). *How Emotions Are Made*. Houghton Mifflin Harcourt.\n\nBoltzmann, L. (1877/1950). The second law of thermodynamics. In S. G. Brush (Ed.), *Kinetic Theory*, Vol. 2. Pergamon.\n\nCannon, W. B. (1932). *The Wisdom of the Body*. W. W. Norton.\n\nDewey, J. (1916). *Democracy and Education*. Macmillan.\n\nDewey, J. (1939). Creative Democracy: The Task Before Us.\n\nFestinger, L. (1957). *A Theory of Cognitive Dissonance*. Stanford University Press.\n\nFriston, K. (2010). The free-energy principle: A unified brain theory? *Nature Reviews Neuroscience*, 11(2), 127–138.\n\nHabermas, J. (1962/1989). *The Structural Transformation of the Public Sphere* (T. Burger & F. Lawrence, Trans.). MIT Press.\n\nHan, B.-C. (2015). *The Burnout Society* (E. Butler, Trans.). Stanford University Press.\n\nKant, I. (1785). *Groundwork of the Metaphysics of Morals* (M. Gregor, Trans.). Cambridge University Press.\n\nKant, I. (1797). *The Metaphysics of Morals* (M. Gregor, Trans.). Cambridge University Press.\n\nPlato. (1992). *Republic* (G. M. A. Grube & C. D. C. Reeve, Trans.). Hackett.\n\nRessa, M. (2021). *How to Stand Up to a Dictator*. HarperCollins.\n\nSimon, H. A. (1971). Designing organizations for an information-rich world. In M. Greenberger (Ed.), *Computers, Communications, and the Public Interest*. Johns Hopkins University Press.\n\nvan Veen, V., Krug, M. K., Schooler, J. W., & Carter, C. S. (2009). Neural activity predicts attitude change in cognitive dissonance. *Nature Neuroscience*, 12(11), 1469–1474.\n\nZuboff, S. (2019). *The Age of Surveillance Capitalism*. PublicAffairs."
 }
