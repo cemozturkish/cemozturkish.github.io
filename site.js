@@ -205,8 +205,7 @@
     var items = [].filter.call(root.querySelectorAll('h2.exp-section-title, .exp-head, .exp-role'), function(el){
       return el.style.display !== 'none';
     });
-    // (.stack-clip: any other block that should slide under the stack, e.g. the thesis chapters)
-    var clipped = [].slice.call(root.querySelectorAll('ul, .masonry, .stack-clip'));
+    var clipped = [].slice.call(root.querySelectorAll('ul, .masonry'));
     var spacer = document.createElement('div');
     spacer.className = 'stack-spacer';
     root.appendChild(spacer);
@@ -349,8 +348,7 @@
     scroller.addEventListener('scroll', onScroll, { passive:true });
     // photos loading change the page length: redo the layout when they do
     var ro = window.ResizeObserver ? new ResizeObserver(function(){ requestAnimationFrame(layout); }) : null;
-    // (and so do .stack-clip blocks that open and close, like the thesis premises)
-    if(ro) root.querySelectorAll('.masonry, .stack-clip').forEach(function(m){ ro.observe(m); });
+    if(ro) root.querySelectorAll('.masonry').forEach(function(m){ ro.observe(m); });
     // the font arriving changes how rows wrap: measure again when it does
     function onFonts(){ requestAnimationFrame(layout); }
     if(document.fonts){
@@ -596,6 +594,8 @@
     migrate: migrate,
     stackResume: stackResume,
     buildResume: buildResume,
-    stopResume: function(){ if(resumeState) resumeState.destroy(); }
+    stopResume: function(){ if(resumeState) resumeState.destroy(); },
+    // measure the stack again after the page's length changed (e.g. a section opened)
+    relayoutResume: function(){ if(resumeState) resumeState.layout(); }
   };
 })();
