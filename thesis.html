@@ -54,7 +54,7 @@ h1{
   letter-spacing:.02em; color:rgba(255,255,255,0.9);
 }
 .thesis-sub{ margin-top:14px; font-size:clamp(14px,1.5vw,17px); font-weight:300; font-style:italic; color:rgba(255,255,255,0.55); }
-.thesis-by{ margin-top:10px; font-size:13px; letter-spacing:.08em; color:rgba(255,255,255,0.4); }
+.thesis-by{ line-height:1.8; margin-top:16px; font-size:13px; letter-spacing:.08em; color:rgba(255,255,255,0.4); }
 
 .tools{ display:flex; justify-content:center; gap:22px; margin-top:28px; }
 .tools button{
@@ -304,7 +304,7 @@ h1{
     var h = '<header class="thesis-head">' +
       (t.thesisTitle ? '<div class="thesis-title">' + inline(t.thesisTitle) + '</div>' : '') +
       (t.subtitle ? '<div class="thesis-sub">' + inline(t.subtitle) + '</div>' : '') +
-      (t.byline ? '<div class="thesis-by">' + inline(t.byline) + '</div>' : '') +
+      (t.byline ? '<div class="thesis-by">' + String(t.byline).split('\n').map(function(l){ return '<div>' + inline(l) + '</div>'; }).join('') + '</div>' : '') +
       '<div class="tools"><button type="button" data-all="open">OPEN ALL</button><button type="button" data-all="close">CLOSE ALL</button></div>' +
     '</header>';
     if(secs.length > 1){
