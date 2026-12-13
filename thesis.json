@@ -2,12 +2,14 @@
   "title": "BACHELOR'S THESIS",
   "thesisTitle": "DEMOCRACY AS A VIRTUE",
   "subtitle": "Reimagining Philosopher-Kings in the Wake of the 21st Century",
-  "byline": "CEM ÖZTÜRK\nPhilosophy, Politics and Economics\nPomona College",
+  "byline": "CEM ÖZTÜRK\nPhilosophy, Politics and Economics",
+  "seal": "assets/pomona-seal.png",
+  "college": "Pomona College",
   "abstractTitle": "IN SHORT",
   "abstract": "Can a society learn the way a person does? I think it can, and that democracy is how it does it.\n\nThis page is my senior thesis rebuilt as an argument. Every claim is a single sentence. **Tap one to read why I believe it.** Some open into smaller claims that hold them up. If you only read the claims themselves, you should still be able to walk from the first premise to the conclusion.\n\nThe argument runs like this: no one can feel what another person feels; we grow only through consequences we own; a society is no different; and democracy is the only arrangement in which the people who choose are the people who bear the consequences. That makes democracy less a system than a **virtue**: a practice a society has to keep doing, the way a person keeps practising courage.",
   "sections": [
     {
-      "title": "I. The Picture",
+      "title": "I. THE PICTURE",
       "blocks": [
         {
           "note": "Before the argument, a picture. Nothing in this section is a premise. It is the image the argument grew out of: as above, so below. The same pattern shows up at every scale, from particles to people to politics."
@@ -30,7 +32,7 @@
       ]
     },
     {
-      "title": "II. Perspective",
+      "title": "II. PERSPECTIVE",
       "blocks": [
         {
           "label": "P1",
@@ -45,7 +47,7 @@
       ]
     },
     {
-      "title": "III. Pain and Ownership",
+      "title": "III. PAIN AND OWNERSHIP",
       "blocks": [
         {
           "label": "P3",
@@ -116,7 +118,7 @@
       ]
     },
     {
-      "title": "IV. From the Self to the Society",
+      "title": "IV. FROM THE SELF TO THE SOCIETY",
       "blocks": [
         {
           "text": "Everything above is about one person. But as above, so below: a society is also a body that feels, swings and has to correct itself."
@@ -184,7 +186,7 @@
       ]
     },
     {
-      "title": "V. The Philosopher-King, Multiplied",
+      "title": "V. THE PHILOSOPHER-KING, MULTIPLIED",
       "blocks": [
         {
           "claim": "Plato's philosopher-king was the right ideal in the wrong place.",
@@ -201,7 +203,7 @@
       ]
     },
     {
-      "title": "VI. The Threat Today",
+      "title": "VI. THE THREAT TODAY",
       "blocks": [
         {
           "claim": "The oldest myth in politics is the promise of rescue.",
@@ -218,7 +220,7 @@
       ]
     },
     {
-      "title": "VII. Democracy as a Virtue",
+      "title": "VII. DEMOCRACY AS A VIRTUE",
       "blocks": [
         {
           "text": "If democracy is a feedback loop, then it isn't something a country *has*. It is something its people *do*. In Aristotle's language it is a **virtue**: a habit of balance, practised until it becomes second nature. So what does practising it look like?"
@@ -242,7 +244,7 @@
       ]
     },
     {
-      "title": "VIII. Objections and Replies",
+      "title": "VIII. OBJECTIONS AND REPLIES",
       "blocks": [
         {
           "note": "An argument is only as good as the strongest case against it. Tap an objection to read my reply."
@@ -285,7 +287,7 @@
       ]
     },
     {
-      "title": "IX. What I Believe",
+      "title": "IX. WHAT I BELIEVE",
       "blocks": [
         {
           "note": "These are convictions, not conclusions. The argument supports them, but it doesn't prove them."
@@ -309,7 +311,7 @@
       ]
     },
     {
-      "title": "X. Open Questions",
+      "title": "X. OPEN QUESTIONS",
       "blocks": [
         {
           "note": "Things I am still thinking about."
