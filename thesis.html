@@ -56,7 +56,13 @@ h1{
 .thesis-sub{ margin-top:14px; font-size:clamp(14px,1.5vw,17px); font-weight:300; font-style:italic; color:rgba(255,255,255,0.55); }
 .thesis-by{ line-height:1.8; margin-top:16px; font-size:13px; letter-spacing:.08em; color:rgba(255,255,255,0.4); }
 
-.thesis-seal{ display:block; width:clamp(64px, 8vw, 84px); height:auto; margin:22px auto 0; }
+/* the seal is a stencil filled with the same colour as the name and college around it */
+.thesis-seal{
+  width:clamp(64px, 8vw, 84px); aspect-ratio:198 / 320; margin:22px auto 0;
+  background-color:rgba(255,255,255,0.4);
+  -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+  -webkit-mask-position:center; mask-position:center;
+}
 .thesis-college{ margin-top:12px; font-size:13px; letter-spacing:.08em; color:rgba(255,255,255,0.4); }
 .tools{ display:flex; justify-content:center; gap:22px; margin-top:28px; }
 .tools button{
@@ -307,7 +313,7 @@ h1{
       (t.thesisTitle ? '<div class="thesis-title">' + inline(t.thesisTitle) + '</div>' : '') +
       (t.subtitle ? '<div class="thesis-sub">' + inline(t.subtitle) + '</div>' : '') +
       (t.byline ? '<div class="thesis-by">' + String(t.byline).split('\n').map(function(l){ return '<div>' + inline(l) + '</div>'; }).join('') + '</div>' : '') +
-      (t.seal ? '<img class="thesis-seal" src="' + esc(Site.src(t.seal)) + '" alt="' + esc(t.college || '') + ' seal">' : '') +
+      (t.seal ? '<div class="thesis-seal" role="img" aria-label="' + esc((t.college || '') + ' seal') + '" style="-webkit-mask-image:url(' + esc(Site.src(t.seal)) + ');mask-image:url(' + esc(Site.src(t.seal)) + ')"></div>' : '') +
       (t.college ? '<div class="thesis-college">' + inline(t.college) + '</div>' : '') +
       '<div class="tools"><button type="button" data-all="open">OPEN ALL</button><button type="button" data-all="close">CLOSE ALL</button></div>' +
     '</header>';
