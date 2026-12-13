@@ -584,6 +584,12 @@ body{
 @media(max-width:600px){
   .section-panel .panel-body .about-edu .edu-entry{ margin-bottom:12px; }
 }
+
+/* phones: the menu sits two rows lower (twice the 34px row; the flex centring moves it by
+   half of the extra padding). Kept last so it wins over the 768px rule above. */
+@media(max-width:600px){
+  .nav{ padding-top:calc(16vh + 136px); }
+}
 </style>
 </head>
 
